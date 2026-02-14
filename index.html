@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Para mi vidaaa 🌸</title>
+    <style>
+        :root {
+            --rapunzel-purple: #4a148c;
+            --rapunzel-gold: #ffd700;
+            --soft-pink: #fdf2f8;
+        }
+
+        * { box-sizing: border-box; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+        
+        body {
+            background: var(--soft-pink);
+            font-family: 'Arial Rounded MT Bold', Arial, sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            color: var(--rapunzel-purple);
+        }
+
+        .game-container {
+            width: 90%;
+            max-width: 380px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(74, 20, 140, 0.15);
+            text-align: center;
+            position: relative;
+            min-height: 450px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .step { display: none; animation: slideIn 0.4s ease-out; }
+        .active { display: block; }
+
+        @keyframes slideIn { from { opacity: 0; transform: translateX(50px); } to { opacity: 1; transform: translateX(0); } }
+
+        h1 { font-size: 1.4rem; margin-bottom: 10px; color: #7b1fa2; }
+        p { font-size: 0.9rem; margin-bottom: 15px; }
+
+        .btn {
+            background: var(--rapunzel-purple);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Flor de Rapunzel de Alta Calidad */
+        .flower-final {
+            width: 220px;
+            height: 220px;
+            margin: 0 auto;
+            filter: drop-shadow(0 0 20px var(--rapunzel-gold));
+            animation: magicGlow 2.5s infinite alternate ease-in-out;
+        }
+
+        @keyframes magicGlow {
+            from { filter: drop-shadow(0 0 10px gold); transform: scale(0.95); }
+            to { filter: drop-shadow(0 0 35px #fff176); transform: scale(1.05); }
+        }
+
+        /* Mini-juego de Atrapame */
+        #catcher-area { height: 180px; position: relative; border: 2px dashed #e1bee7; border-radius: 15px; overflow: hidden; }
+        #moving-target { position: absolute; font-size: 35px; transition: all 0.15s ease; cursor: pointer; padding: 10px; }
+
+        /* Estrellas de carga */
+        .star-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        .star-item { font-size: 25px; opacity: 0.3; transition: 0.3s; }
+        .star-active { opacity: 1; transform: scale(1.2); }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="game-container">
+    <div id="step1" class="step active">
+        <h1 style="font-size: 2.2rem;">¡Mi vidaaa! ❤️</h1>
+        <p>Hoy es 14 de febrero y he preparado algo especial. Debes superar los 10 retos para liberar tu regalo.</p>
+        <button class="btn" onclick="next(1)">Empezar Desafío</button>
+    </div>
+
+    <div id="step2" class="step">
+        <h1>1. Atrapa mi corazón</h1>
+        <p>Tócalo 3 veces para avanzar</p>
+        <div id="catcher-area">
+            <div id="moving-target" onclick="hitTarget()">❤️</div>
+        </div>
+    </div>
+
+    <div id="step3" class="step">
+        <h1>2. ¿Quién es la más linda?</h1>
+        <button class="btn" onclick="next(3)">Yo (Obvio)</button>
+        <button class="btn" onclick="next(3)">La niña de tus ojos</button>
+    </div>
+
+    <div id="step4" class="step">
+        <h1>3. Encuentra el diamante entre flores</h1>
+        <div style="font-size: 30px; letter-spacing: 15px; cursor: pointer;">
+            🌸🌸🌸🌸<br>🌸💎🌸🌸<br>🌸🌸🌸🌸
+        </div>
+        <p onclick="next(4)" style="color:transparent; height: 40px;">.</p> <button class="btn" style="background:#e1bee7" onclick="next(4)">Lo encontré ✨</button>
+    </div>
+
+    <div id="step5" class="step">
+        <h1>4. ¡Abrazo fuerte!</h1>
+        <p>Mantén presionado el botón 2 segundos</p>
+        <button class="btn" onmousedown="startHold()" onmouseup="endHold()" ontouchstart="startHold()" ontouchend="endHold()">🫂 PRESIONAR</button>
+        <div id="hold-progress" style="width:0%; height:5px; background:gold; margin-top:10px; transition: 0.1s;"></div>
+    </div>
+
+    <div id="step6" class="step">
+        <h1>5. ¿Qué ilumina el cielo?</h1>
+        <button class="btn" onclick="next(6)">Farolillos mágicos</button>
+        <button class="btn" onclick="alert('Nop, intenta de nuevo')">Fuegos artificiales</button>
+    </div>
+
+    <div id="step7" class="step">
+        <h1>6. Ilumina las estrellas</h1>
+        <p>Toca todas para que brillen</p>
+        <div class="star-grid">
+            <span class="star-item" onclick="this.classList.add('star-active'); checkStars()">⭐</span>
+            <span class="star-item" onclick="this.classList.add('star-active'); checkStars()">⭐</span>
+            <span class="star-item" onclick="this.classList.add('star-active'); checkStars()">⭐</span>
+            <span class="star-item" onclick="this.classList.add('star-active'); checkStars()">⭐</span>
+        </div>
+    </div>
+
+    <div id="step8" class="step">
+        <h1>7. Elige el cofre del tesoro</h1>
+        <div style="font-size: 40px; display:flex; justify-content:space-around;">
+            <span onclick="next(8)">🎁</span>
+            <span onclick="next(8)">📦</span>
+            <span onclick="next(8)">🧧</span>
+        </div>
+    </div>
+
+    <div id="step9" class="step">
+        <h1>8. ¿Cuánto es 1 + 1?</h1>
+        <button class="btn" onclick="next(9)">Nosotros</button>
+        <button class="btn" onclick="alert('Error romántico...')">2</button>
+    </div>
+
+    <div id="step10" class="step">
+        <h1>9. ¡No te me escapes!</h1>
+        <div id="catcher-area-2" style="height:150px; position:relative;">
+            <button id="run-btn" class="btn" style="position:absolute; padding:8px 15px;">DAME UN BESO</button>
+        </div>
+    </div>
+
+    <div id="step11" class="step">
+        <h1>10. ¡Casi llegamos!</h1>
+        <p>Toca el sol de Rapunzel 15 veces muy rápido</p>
+        <div style="font-size: 60px;" onclick="finalTap()">☀️</div>
+        <p id="final-count">Faltan: 15</p>
+    </div>
+
+    <div id="final-screen" class="step">
+        <svg class="flower-final" viewBox="0 0 100 100">
+            <defs>
+                <radialGradient id="sunGrad" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" style="stop-color:#fffde7;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#ffd700;stop-opacity:1" />
+                </radialGradient>
+            </defs>
+            <path d="M50 50 Q50 85 50 98" stroke="#2e7d32" stroke-width="3" fill="none" />
+            <path d="M50 80 Q70 70 65 90" fill="#4caf50" />
+            <path d="M50 80 Q30 70 35 90" fill="#4caf50" />
+            <g>
+                <circle cx="50" cy="50" r="10" fill="url(#sunGrad)" />
+                <path fill="url(#sunGrad)" d="M50 10 C58 25 68 35 50 45 C32 35 42 25 50 10" transform="rotate(0 50 50)" />
+                <path fill="url(#sunGrad)" d="M50 10 C58 25 68 35 50 45 C32 35 42 25 50 10" transform="rotate(45 50 50)" />
+                <path fill="url(#sunGrad)" d="M50 10 C58 25 68 35 50 45 C32 35 42 25 50 10" transform="rotate(90 50 50)" />
+                <path fill="url(#sunGrad)" d="M50 10 C58 25 68 35 50 45 C32 35 42 25 50 10" transform="rotate(135 50 50)" />
+                <path fill="url(#sunGrad)" d="M50 10 C58 25 68 35 50 45 C32 35 42 25 50 10" transform="rotate(180 50 50)" />
+                <path fill="url(#sunGrad)" d="M50 10 C58 25 68 35 50 45 C32 35 42 25 50 10" transform="rotate(225 50 50)" />
+                <path fill="url(#sunGrad)" d="M50 10 C58 25 68 35 50 45 C32 35 42 25 50 10" transform="rotate(270 50 50)" />
+                <path fill="url(#sunGrad)" d="M50 10 C58 25 68 35 50 45 C32 35 42 25 50 10" transform="rotate(315 50 50)" />
+            </g>
+        </svg>
+        <div style="font-size: 1.2rem; font-weight: bold; margin-top: 15px; line-height: 1.5;">
+            “ti amoooooo y espero que algún día pueda darte muchas floressss” 🌸✨
+        </div>
+    </div>
+</div>
+
+<script>
+    let hitCount = 0;
+    function next(s) {
+        document.getElementById('step' + s).classList.remove('active');
+        document.getElementById('step' + (s+1) || 'final-screen').classList.add('active');
+        if(s+1 === 10) initRunBtn();
+    }
+
+    // Lógica Nivel 1
+    function hitTarget() {
+        hitCount++;
+        const t = document.getElementById('moving-target');
+        if(hitCount < 3) {
+            t.style.left = Math.random() * 80 + '%';
+            t.style.top = Math.random() * 80 + '%';
+        } else { next(2); }
+    }
+
+    // Lógica Nivel 4 (Hold)
+    let holdTimer;
+    function startHold() {
+        let p = 0;
+        const bar = document.getElementById('hold-progress');
+        holdTimer = setInterval(() => {
+            p += 5;
+            bar.style.width = p + '%';
+            if(p >= 100) { clearInterval(holdTimer); next(5); }
+        }, 100);
+    }
+    function endHold() { 
+        clearInterval(holdTimer); 
+        document.getElementById('hold-progress').style.width = '0%';
+    }
+
+    // Lógica Nivel 6
+    function checkStars() {
+        if(document.querySelectorAll('.star-active').length === 4) {
+            setTimeout(() => next(7), 500);
+        }
+    }
+
+    // Lógica Nivel 9
+    function initRunBtn() {
+        const b = document.getElementById('run-btn');
+        const move = () => {
+            b.style.left = Math.random() * 60 + '%';
+            b.style.top = Math.random() * 60 + '%';
+        };
+        b.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            move();
+        });
+        b.onclick = () => next(10);
+    }
+
+    // Lógica Nivel 10
+    let fCount = 15;
+    function finalTap() {
+        fCount--;
+        document.getElementById('final-count').innerText = "Faltan: " + fCount;
+        if(fCount <= 0) {
+            document.getElementById('step11').classList.remove('active');
+            document.getElementById('final-screen').classList.add('active');
+            startFlowerRain();
+        }
+    }
+
+    function startFlowerRain() {
+        setInterval(() => {
+            const f = document.createElement('div');
+            f.innerHTML = ['🌸','✨','💛','🌼'][Math.floor(Math.random()*4)];
+            f.style.position = 'fixed';
+            f.style.left = Math.random() * 100 + 'vw';
+            f.style.top = '-50px';
+            f.style.fontSize = '25px';
+            f.style.zIndex = '100';
+            f.style.animation = `fall ${Math.random()*2+3}s linear forwards`;
+            document.body.appendChild(f);
+            setTimeout(() => f.remove(), 4000);
+        }, 300);
+    }
+</script>
+
+<style>
+    @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+</style>
+
+</body>
+</html>
